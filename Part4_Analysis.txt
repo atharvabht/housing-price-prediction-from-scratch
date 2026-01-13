@@ -1,0 +1,15 @@
+Part 4: Comprehensive Model Comparison and Final Model Selection
+
+In the final phase of the project, all models developed in the previous parts were evaluated and compared in order to select the most reliable and practically useful housing price predictor. The models considered were: simple linear regression, polynomial regression, multiple linear regression with regularization, and an ensemble model combining these predictors.
+
+The models were evaluated using Root Mean Squared Error (RMSE) on standardized price values, allowing a fair comparison across models. The results showed that polynomial regression achieved the lowest RMSE, followed closely by simple linear regression. Multiple linear regression performed significantly worse in this configuration because it was trained using only the area feature, which limited its ability to use the additional structural and location variables that were important in earlier parts of the project.
+
+An ensemble model was built by stacking the predictions of linear, polynomial, and multiple regression models and learning optimal combination weights. Although ensemble methods often improve performance, in this case the ensemble performed worse than the polynomial model. This happened because one of the base models (multiple regression) was weak and mis-specified, and including it diluted the strong non-linear signal captured by the polynomial model. This demonstrates an important practical principle: ensembles only improve performance when all component models are strong and complementary.
+
+To quantify the uncertainty of the final model’s performance, bootstrap resampling was applied to the ensemble predictions. A 95% confidence interval for the ensemble RMSE was computed. This interval showed that the ensemble’s error was stable across resampled datasets, but it was consistently higher than the polynomial model’s RMSE. Therefore, the polynomial regression model was statistically superior, not just better on a single run.
+
+From a modeling perspective, the polynomial model was best because it directly captured the quadratic relationship between area and price, which was explicitly built into the data-generation process. While linear regression could only model a straight-line trend, and multiple regression suffered from multicollinearity and mis-specification, polynomial regression matched the true underlying structure of the data more closely.
+
+From a business standpoint, this result is intuitive. House size is the dominant driver of price, but its effect is not strictly linear: very large houses increase in price at a faster rate than mid-sized houses. A polynomial model naturally reflects this increasing marginal value, making it more realistic and more useful for real-world pricing decisions.
+
+In conclusion, although multiple regression and ensemble methods are powerful tools, the polynomial regression model was selected as the final model because it achieved the lowest prediction error, had strong statistical support from model selection criteria, and aligned with the economic logic of real-estate pricing.

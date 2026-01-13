@@ -1,0 +1,20 @@
+Part 3: Polynomial Regression and Bias–Variance Analysis
+
+In this part of the project, the linear relationship between house size and price was extended to a non-linear polynomial model. The motivation for this step comes directly from the data-generation process, which includes a quadratic term 
+0.01
+×
+area
+2
+0.01×area
+2
+. A simple linear model cannot capture this curvature, leading to systematic bias. Polynomial regression allows the model to represent this non-linearity while still remaining interpretable.
+
+Polynomial models of degrees 1 through 5 were trained using only the area feature. To ensure numerical stability, both area and price were z-score normalized before fitting. Model performance was evaluated using validation RMSE, allowing the selection of an appropriate polynomial degree.
+
+The validation curve showed a gradual decrease in error as model complexity increased. Degree-1 (linear) had the highest RMSE, confirming that a straight line is insufficient. Degrees 2 and 3 produced noticeable improvements, indicating that curvature in the area-price relationship is real and statistically meaningful. Degrees 4 and 5 achieved slightly lower errors, but the improvement beyond degree 3 was extremely small. This indicates that higher-degree polynomials mainly fit noise rather than meaningful signal.
+
+To formally balance fit quality against model complexity, AIC (Akaike Information Criterion) and BIC (Bayesian Information Criterion) were computed. Although the degree-5 model achieved the lowest training error, BIC penalizes complex models more strongly than AIC. As a result, BIC favors a lower-degree polynomial, confirming that degrees 2–3 provide a better trade-off between accuracy and generalization. This demonstrates the classic bias–variance trade-off: low-degree models are biased and underfit, while high-degree models have low bias but higher variance.
+
+Learning curves were also computed for the selected polynomial degree. These curves showed that the test RMSE remained stable as the training size increased. The error did not collapse to zero, which indicates the model is not memorizing the data, and it did not explode, which would indicate overfitting. Instead, the learning curve suggests that the polynomial model generalizes well and would benefit slightly from even more data.
+
+Overall, polynomial regression successfully captured the non-linear structure of the housing price data. It improved predictive accuracy over simple linear regression by modeling curvature, while model selection using validation curves, AIC, and BIC prevented unnecessary complexity. This part of the project demonstrates how increasing model flexibility can reduce bias, but only up to the point where variance and overfitting become dominant.

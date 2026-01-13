@@ -1,0 +1,17 @@
+Part 1: Simple Linear Regression Analysis
+
+In this part of the project, a Simple Linear Regression model was developed from scratch to predict housing prices using only one independent variable: area (square feet). The goal was to understand how much of the house price can be explained purely by size, and to analyze the statistical assumptions behind a linear model.
+
+The dataset consisted of 10,000 synthetic housing records, with missing values and outliers deliberately added to simulate real-world conditions. Before training the model, missing values in the area feature were handled using two imputation methods: mean imputation and median imputation. Mean imputation replaces missing values with the average area, while median imputation uses the middle value. Mean imputation was used for the main model because the distribution of area was approximately symmetric, and it preserved the overall scale of the data better than median imputation in this case.
+
+Outliers in the target variable (price) were removed using the Interquartile Range (IQR) method. This removed extremely high and low prices that would otherwise distort the regression line and inflate the error. Removing these outliers produced a more stable and realistic relationship between area and price.
+
+The regression model was implemented using gradient descent, rather than a closed-form formula. The model optimized the Mean Squared Error (MSE) loss function by iteratively updating the slope (w) and intercept (b). To ensure numerical stability, the area and price variables were z-score normalized before training. A learning-rate decay schedule was applied so that large steps were taken initially and smaller steps later, preventing oscillations near the optimum. A convergence criterion based on changes in loss was also used to stop training once improvement became negligible.
+
+The loss curve showed a smooth downward trend, confirming that the optimizer was converging correctly. After training, predictions were transformed back to the original price scale. The resulting regression line showed a strong positive relationship between area and price, which is consistent with the way the data was generated.
+
+A 95% confidence interval was computed around the regression line. This band reflects uncertainty in the predicted mean price for a given area. The band widens slightly at the edges, which is expected because there are fewer data points far from the mean area.
+
+A residual plot (actual price minus predicted price) was also analyzed. The residuals were centered around zero, indicating that the model was not systematically biased. However, the spread of residuals increased for larger houses, showing heteroscedasticity, meaning the variance of errors grows with house size. This violates one of the classical linear regression assumptions and suggests that a simple linear model is not sufficient for capturing all patterns in the data.
+
+Overall, Simple Linear Regression successfully captured the primary linear trend between area and price, but it could not model the known quadratic relationship present in the data generation process. This results in model bias, which motivates the use of multiple and polynomial regression models in later parts of the project.

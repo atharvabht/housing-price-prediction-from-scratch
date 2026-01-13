@@ -1,0 +1,17 @@
+Part 2: Multiple Linear Regression Analysis
+
+In this phase of the project, the housing price prediction model was extended from a single-variable regression to a multivariate regression framework. Unlike Part-1, which only used area, this model incorporates multiple structural, locational, and socio-economic features such as bedrooms, bathrooms, distance from city center, crime rate, school rating, garage capacity, basement size, and engineered interaction terms.
+
+Before modeling, two interaction features were added: age × distance from city and bedrooms × bathrooms. These interactions were included because the data-generation process contained a true interaction term between age and distance, and because bedrooms and bathrooms are structurally related. Including interaction terms allows the model to capture non-additive effects that simple linear terms cannot.
+
+A major challenge in multivariate regression is multicollinearity, where predictors are highly correlated with each other. This was formally tested using the Variance Inflation Factor (VIF). Several variables showed VIF values greater than 10, indicating severe multicollinearity, particularly among bedrooms, bathrooms, and interaction-based features. This is expected because bathrooms were generated as a linear function of bedrooms, and basement area is strongly related to total area. High multicollinearity causes ordinary least squares regression to become unstable and sensitive to small changes in the data.
+
+To address this, two forms of regularization were applied: Ridge (L2) and Lasso (L1) regression. Ridge regression penalizes large coefficients but retains all variables, whereas Lasso regression performs both shrinkage and feature elimination by forcing some coefficients to zero. Both models were trained using gradient descent and evaluated using k-fold cross-validation, ensuring that performance estimates were not biased by a single train–test split.
+
+The results showed that Lasso achieved a lower cross-validated RMSE than Ridge, indicating better generalization. This implies that feature elimination was more effective than coefficient shrinkage in this dataset. Because the predictors are highly correlated, many of them carry overlapping information, and Lasso’s ability to remove redundant variables improves predictive stability.
+
+Feature selection was further analyzed using two classical methods: forward selection and backward elimination. Forward selection gradually added variables that improved model fit, resulting in a model that included many correlated predictors. In contrast, backward elimination started with all variables and removed them one by one, ultimately retaining only area. This difference reveals the instability caused by multicollinearity: although many variables appear useful when added sequentially, only area provides a truly independent and stable signal.
+
+The fact that backward elimination retained only area indicates that size is the dominant driver of housing price, and that many other features mainly act as proxies for size or location. This aligns with how the data was generated and confirms that the model is capturing real underlying structure rather than noise.
+
+Overall, Part-2 demonstrates that while adding more variables can improve fit, multicollinearity must be carefully controlled. Regularization and feature selection are essential tools for building reliable, interpretable, and stable regression models in real-world data.
